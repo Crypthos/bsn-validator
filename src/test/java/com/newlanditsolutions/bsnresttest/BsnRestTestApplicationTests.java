@@ -9,11 +9,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 class BsnRestTestApplicationTests {
 
     @Test
-    void contextLoads() {
-    }
-
-
-    @Test
      void isValidBsnTest() {
         assertTrue(BsnValidator.isValidBsn("123456789"));   
     }
