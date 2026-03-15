@@ -1,7 +1,6 @@
 package com.newlanditsolutions.bsnresttest;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -16,7 +15,7 @@ class BsnRestTestApplicationTests {
 
     @Test
      void isValidBsnTest() {
-        assertTrue(BsnValidator.isValidBsn(""));   
+        assertTrue(BsnValidator.isValidBsn("123456789"));   
     }
     @Test
      void isInvalidBsnTest() {
@@ -24,7 +23,7 @@ class BsnRestTestApplicationTests {
     }
     
     @Test
-     void  ShortBsnTest() {
+     void  shortBsnTest() {
         assertFalse(BsnValidator.isValidBsn("12345678"));
     }
     
@@ -38,7 +37,9 @@ class BsnRestTestApplicationTests {
         assertFalse(BsnValidator.isValidBsn(null));
     }
     
+    @Test
+    void noneNumericCharacterBsnTest() {
+        assertFalse(BsnValidator.isValidBsn("12345678A"));
+    }
     
-    
-
 }
