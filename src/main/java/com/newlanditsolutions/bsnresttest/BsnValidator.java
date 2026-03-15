@@ -13,7 +13,7 @@ public final class BsnValidator {
      */
     public static boolean isValidBsn(String bsn) {
 //         Check if the bsn is null, has the correct length and contains only digits
-        if (bsn == null ||  bsn.length() != BSN_LENGTH || !bsn.matches("\\d+")) {
+        if (bsn == null || bsn.length() != BSN_LENGTH || !bsn.matches("\\d+")) {
             return false;
         }
         return true;
