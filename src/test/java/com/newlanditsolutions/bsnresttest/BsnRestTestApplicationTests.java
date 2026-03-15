@@ -9,32 +9,33 @@ import org.springframework.boot.test.context.SpringBootTest;
 class BsnRestTestApplicationTests {
 
     @Test
-     void isValidBsnTest() {
-        assertTrue(BsnValidator.isValidBsn("123456789"));   
+    void validElevenProofBsnTest() {
+        assertTrue(BsnValidator.isValidBsn("123456782"));
     }
+
     @Test
-     void isInvalidBsnTest() {
-        assertFalse(BsnValidator.isValidBsn(""));
+    void invalidBsnElevenProofTest() {
+        assertFalse(BsnValidator.isValidBsn("123456789"));
     }
-    
+
     @Test
-     void  shortBsnTest() {
+    void shortBsnTest() {
         assertFalse(BsnValidator.isValidBsn("12345678"));
     }
-    
+
     @Test
-     void  longBsnTest() {
+    void longBsnTest() {
         assertFalse(BsnValidator.isValidBsn("1234567890"));
     }
-    
+
     @Test
-     void nullBsnTest() {
+    void nullBsnTest() {
         assertFalse(BsnValidator.isValidBsn(null));
     }
-    
+
     @Test
-    void noneNumericCharacterBsnTest() {
+    void nonNumericCharacterBsnTest() {
         assertFalse(BsnValidator.isValidBsn("12345678A"));
     }
-    
+
 }
