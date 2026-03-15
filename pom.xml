@@ -6,13 +6,13 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.0.3</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/> <!-- lookup parent from a repository -->
     </parent>
     <groupId>com.newlanditsolutions</groupId>
-    <artifactId>bsn-rest-test</artifactId>
+    <artifactId>tdd-sonarqube</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>bsn-rest-test</name>
-    <description>bsn-rest-test</description>
+    <name>tdd-sonarqube</name>
+    <description>tdd-sonarqube</description>
     <url/>
     <licenses>
         <license/>
@@ -28,6 +28,9 @@
     </scm>
     <properties>
         <java.version>21</java.version>
+        <sonar.projectKey>tdd-sonarqube</sonar.projectKey>
+        <sonar.projectName>tdd-sonarqube</sonar.projectName>
+        <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
     </properties>
     <dependencies>
         <dependency>
