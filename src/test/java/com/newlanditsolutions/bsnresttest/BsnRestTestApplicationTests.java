@@ -13,10 +13,6 @@ class BsnRestTestApplicationTests {
         assertTrue(BsnValidator.isValidBsn("123456782"));
     }
 
-    /*@Test
-    void invalidBsnElevenProofTest() {
-        assertFalse(BsnValidator.isValidBsn("123456789"));
-    }*/
 
     @Test
     void shortBsnTest() {
