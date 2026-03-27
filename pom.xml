@@ -11,6 +11,7 @@
     <groupId>com.newlanditsolutions</groupId>
     <artifactId>tdd-sonarqube</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
     <name>tdd-sonarqube</name>
     <description>tdd-sonarqube</description>
     <url/>
@@ -31,6 +32,7 @@
         <sonar.projectKey>tdd-sonarqube</sonar.projectKey>
         <sonar.projectName>tdd-sonarqube</sonar.projectName>
         <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
+
     </properties>
     <dependencies>
         <dependency>
