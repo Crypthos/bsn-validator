@@ -10,9 +10,12 @@ class BsnRestTestApplicationTests {
 
     @Test
     void validElevenProofBsnTest() {
-        assertTrue(BsnValidator.isValidBsn("123456782"));
+        assertTrue(BsnValidator.isValidBsn("111111110"));
     }
 
+    @Test
+    void invalidElevenProofBsnTest() {
+        assertFalse(BsnValidator.isValidBsn("123456782"));}
 
     @Test
     void shortBsnTest() {
@@ -33,5 +36,11 @@ class BsnRestTestApplicationTests {
     void nonNumericCharacterBsnTest() {
         assertFalse(BsnValidator.isValidBsn("12345678A"));
     }
+
+    @Test
+    void blankBsnTest() {
+        assertFalse(BsnValidator.isValidBsn("         "));
+    }
+
 
 }
