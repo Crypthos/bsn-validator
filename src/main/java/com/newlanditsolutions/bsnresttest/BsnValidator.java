@@ -2,6 +2,9 @@ package com.newlanditsolutions.bsnresttest;
 
 public final class BsnValidator {
 
+    private BsnValidator() {
+    }
+
     private static final int BSN_LENGTH = 9;
     private static final int ELEVEN_PROOF = 11;
     private static final int[] WEIGHTS = {9, 8, 7, 6, 5, 4, 3, 2, 1};
