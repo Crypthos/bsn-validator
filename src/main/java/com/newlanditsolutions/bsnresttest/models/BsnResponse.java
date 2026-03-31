@@ -19,6 +19,10 @@ public class BsnResponse {
         this.valid = valid;
     }
 
+    public boolean isValid() {
+        return valid;
+    }
+
     @Override
     public String toString() {
         return "BsnResponse{" + "bsn='" + bsn + '\'' + ", valid=" + valid + '}';
