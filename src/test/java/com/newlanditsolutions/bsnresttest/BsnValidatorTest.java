@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class BsnRestTestApplicationTests {
+class BsnValidatorTest {
 
     @Test
     void validElevenProofBsnTest() {
