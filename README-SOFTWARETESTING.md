@@ -1,10 +1,10 @@
 ## Student Informatie
 
-Voornaam: Vervang-dit-door-je-voornaam
+Voornaam: Kevin
 
-Achternaam: Vervang-dit-door-uw-achternaam
+Achternaam: Newland
 
-Studentennummer: Vervang-dit-door-uw-studentennummer
+Studentennummer: 500779456
 
 ## Opdracht Software Testing
 
@@ -12,6 +12,23 @@ Studentennummer: Vervang-dit-door-uw-studentennummer
 
 ```
 Plaats hier de resultaten van het volgende commando: git log --pretty=format:"%hx %ad%x09%s" --date=short`
+147d123x 2026-04-27     test(BsnControllerTest): fix assertion order for null and short BSN validation responses
+b4f0052x 2026-04-27     test(BsnControllerTest): add MockMvc validation for invalid, null, and short BSN inputs
+67566e3x 2026-04-27     style(BsnValidationController): remove unnecessary blank line for code cleanliness
+1660cf1x 2026-04-27     test(deps): add spring-boot-webmvc-test dependency for enhanced testing support
+b0ccad8x 2026-04-27     test(deps): add spring-boot-webmvc-test dependency for enhanced testing support
+40360a9x 2026-04-27     :art: refactor(BsnRequest, BsnResponse): update toString format for improved readability
+ea2f87ex 2026-04-08     feat(test): enhance BsnValidationControllerTest with additional test cases and MockMvc setup
+e4600edx 2026-04-07     :white_check_mark: feat(test): add BsnValidationControllerTest for testing BSN validation endpoints
+23fa4cex 2026-03-31     :bug: feat(BsnResponse): add isValid method to retrieve validation status
+23325efx 2026-03-31     :bug: refactor(BsnValidator): make constructor private to prevent instantiation
+a051a56x 2026-03-31     :bug: feat(BsnResponse): add BsnResponse model for encapsulating BSN validation results
+d1ec3bdx 2026-03-31     :bug: refactor(test): rename BsnRestTestApplicationTests to BsnValidatorTest for clarity
+76aafe9x 2026-03-31     :bug: feat(Controller): add BsnValidationController class for handling BSN validation requests
+57b8ba9x 2026-03-31     :bug: feat(BsnRequest): add BsnRequest model with getter, setter, and constructors
+5bbcc15x 2026-03-31     :bug: test(BsnRestTest): add tests for invalid BSN cases including blank input and update valid BSN test
+a124042x 2026-03-31     :bug: feat(BsnValidator): enhance BSN validation to include blank check and improve code clarity
+d28ecb1x 2026-03-30     :bug: feat(BsnValidator): improve BSN validation logic to ensure only digits are processed
 ```
 
 ### 2. Sonarqube
