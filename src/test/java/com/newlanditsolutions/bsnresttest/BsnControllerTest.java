@@ -9,7 +9,6 @@ import com.newlanditsolutions.bsnresttest.models.BsnRequest;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
@@ -29,7 +28,7 @@ class BsnValidationControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
-    void testValidBsnEndpoint() throws Exception  {
+    void testValidBsnEndpoint() throws Exception {
         BsnRequest request = new BsnRequest("111111110");
 
         mockMvc.perform(post("/api/bsn/validate")
@@ -42,22 +41,39 @@ class BsnValidationControllerTest {
     }
 
     @Test
-    void testInvalidBsnEndpoint() {
+    void testInvalidBsnEndpoint() throws Exception {
         BsnRequest request = new BsnRequest("123456782");
+
+        mockMvc.perform(post("/api/bsn/validate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bsn").value("123456782"))
+                .andExpect(jsonPath("$.valid").value(false));
     }
 
     @Test
-    void testNullBsnEndpoint() {
+    void testNullBsnEndpoint() throws Exception {
         BsnRequest request = new BsnRequest(null);
+
+        mockMvc.perform(post("/api/bsn/validate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(jsonPath("$.bsn").value(null))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valid").value(false));
     }
 
     @Test
-    void testBlankBsnEndpoint() {
-        BsnRequest request = new BsnRequest("         ");
-    }
-
-    @Test
-    void testShortBsnEndpoint() {
+    void testShortBsnEndpoint() throws Exception {
         BsnRequest request = new BsnRequest("12345678");
+
+        mockMvc.perform(post("/api/bsn/validate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(jsonPath("$.bsn").value("12345678"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valid").value(false));
     }
+
 }
