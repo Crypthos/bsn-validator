@@ -19,7 +19,7 @@ import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class BsnValidationControllerTest {
+class BsnControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -59,8 +59,8 @@ class BsnValidationControllerTest {
         mockMvc.perform(post("/api/bsn/validate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
-                .andExpect(jsonPath("$.bsn").value(null))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bsn").value(null))
                 .andExpect(jsonPath("$.valid").value(false));
     }
 
@@ -71,8 +71,8 @@ class BsnValidationControllerTest {
         mockMvc.perform(post("/api/bsn/validate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
-                .andExpect(jsonPath("$.bsn").value("12345678"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bsn").value("12345678"))
                 .andExpect(jsonPath("$.valid").value(false));
     }
 
