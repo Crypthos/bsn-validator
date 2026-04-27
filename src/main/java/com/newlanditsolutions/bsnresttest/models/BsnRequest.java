@@ -18,7 +18,7 @@ public class BsnRequest {
 
     @Override
     public String toString() {
-        return "BsnRequest{" + "bsn='" + bsn + '\'' + '}';
+        return "BsnRequest{" + "bsn:" + bsn + '\'' + '}';
     }
 
 }
