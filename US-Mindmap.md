@@ -1,5 +1,18 @@
 # BSN Validator – Persoonlijk Werkplan (TDD)
 
+## 0) Statusoverzicht (stories)
+
+| Story | Status | % |
+| --- | --- | --- |
+| Story 1 — Formaatvalidatie | Gereed | 100% |
+| Story 2 — 11-proef validatie | Gereed | 100% |
+| Story 3 — REST endpoint | Niet gestart | 0% |
+| Story 4 — HTML pagina | Niet gestart | 0% |
+| Story 5 — Integratie/API tests | Niet gestart | 0% |
+| Story 6 — Sonar + refactor | Niet gestart | 0% |
+
+---
+
 ## 1) Waar sta ik nu?
 
 Op basis van mijn huidige bestanden:
@@ -69,6 +82,8 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 - lengte > 9 → ongeldig
 - niet-numeriek → ongeldig
 
+**Status**: Gereed (100%)
+
 ---
 
 ## Story 2 — 11-proef validatie
@@ -78,6 +93,8 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 **Acceptatie**
 - Bekende geldige test-BSN’s → geldig
 - Bekende ongeldige 9-cijferige nummers → ongeldig
+
+**Status**: Gereed (100%)
 
 ---
 
@@ -90,6 +107,8 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 - JSON response bevat minimaal: invoer + valid/invalid
 - Foute input geeft nette, consistente response
 
+**Status**: Niet gestart (0%)
+
 ---
 
 ## Story 4 — HTML pagina
@@ -99,6 +118,8 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 **Acceptatie**
 - Inputveld + knop
 - Resultaatmelding zichtbaar op pagina (geldig/ongeldig)
+
+**Status**: Niet gestart (0%)
 
 ---
 
@@ -110,6 +131,8 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 - Test op geldige BSN response
 - Test op ongeldige BSN response
 
+**Status**: Niet gestart (0%)
+
 ---
 
 ## Story 6 — Sonar + refactor
@@ -120,6 +143,8 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 - Belangrijke issues opgelost
 - Geen overbodige complexiteit
 - Testnamen en methoden duidelijk
+
+**Status**: Niet gestart (0%)
 
 ---
 
