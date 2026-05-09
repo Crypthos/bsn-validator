@@ -1,203 +1,209 @@
-# BSN Validator – Persoonlijk Werkplan (TDD)
+# BSN Validator - Persoonlijk Werkplan (TDD)
 
-## 0) Statusoverzicht (stories)
+## 0) Statusoverzicht
 
 | Story | Status | % |
 | --- | --- | --- |
-| Story 1 — Formaatvalidatie | Gereed | 100% |
-| Story 2 — 11-proef validatie | Gereed | 100% |
-| Story 3 — REST endpoint | Gereed | 100% |
-| Story 4 — HTML pagina | Niet gestart | 0% |
-| Story 5 — Integratie/API tests | Gereed | 100% |
-| Story 6 — Sonar + refactor | Niet gestart | 0% |
+| Story 1 - Formaatvalidatie | Gereed | 100% |
+| Story 2 - 11-proef validatie | Gereed | 100% |
+| Story 3 - REST endpoint | Gereed | 100% |
+| Story 4 - HTML pagina | Deels gereed | 70% |
+| Story 5 - Integratie/API tests | Gereed | 100% |
+| Story 6 - Sonar + refactor | Niet gestart | 0% |
 
 ---
 
 ## 1) Waar sta ik nu?
 
-Op basis van mijn huidige bestanden:
+De backend van de BSN-validator is functioneel:
 
-- `src/test/java/com/newlanditsolutions/bsnresttest/BsnRestTestApplicationTests.java`
-- `src/main/java/com/newlanditsolutions/bsnresttest/BsnValidator.java`
+- `BsnValidator` valideert formaat en 11-proef.
+- `BsnValidationController` biedt `POST /api/bsn/validate`.
+- `BsnControllerTest` test de endpoint met geldige en ongeldige invoer.
+- `BsnHtmlPageTest` test dat de HTML-pagina bestaat en de juiste UI-elementen bevat.
+- `index.html` bevat een statische BSN-validator UI.
+- `bsn-validator.css` bevat de styling in een aparte CSS-map.
 
-### Wat gaat goed
-- Ik heb al meerdere tests geschreven (null, te kort, te lang, non-numeric).
-- Ik heb een aparte `BsnValidator` klasse gemaakt, wat prima is voor SRP (single responsibility).
-- Ik ben al bezig met een test-first mindset.
-
-### Wat nog beter moet (belangrijk)
-1. **Een test lijkt inhoudelijk fout**
-   - `assertTrue(BsnValidator.isValidBsn("123456789"))` is waarschijnlijk geen geldige BSN volgens de 11-proef.
-2. **Regex-check in validator klopt niet**
-   - `bsn.matches("[a-zA-Z]/g")` is geen juiste Java-regex voor “alleen cijfers”.
-3. **11-proef nog niet geïmplementeerd**
-   - Er wordt nu alleen op null/lengte/regex gecontroleerd.
-4. **`@SpringBootTest` voor unit test is te zwaar**
-   - Voor pure validator-tests is een simpele unit test voldoende; Spring context opstarten is dan niet nodig.
+Belangrijk: de HTML-pagina heeft nu nog geen JavaScript-logica. De knop is visueel aanwezig, maar verstuurt nog geen request naar de REST endpoint.
 
 ---
 
-## 2) Is een `BsnValidator` klasse tegen TDD?
+## 2) TDD-regel voor de volgende stap
 
-**Nee.**  
-TDD betekent niet “geen klasse maken”. Het betekent:
+Voor de volgende stap moet eerst een test worden toegevoegd of aangepast die faalt.
 
-1. Eerst falende test (RED)
-2. Minimaal code om test te laten slagen (GREEN)
-3. Opruimen/refactoren (REFACTOR)
+Gewenste RED:
 
-Dus een `BsnValidator` klasse maken is juist goed, **zolang hij ontstaat vanuit falende tests**.
+- De HTML-pagina bevat een gekoppeld JavaScript-bestand.
+- De pagina bevat code die `POST /api/bsn/validate` aanroept.
+- Het resultaatgebied kan een geldig of ongeldig resultaat tonen.
 
----
-
-## 3) Wat is een assert en hoe kies ik de juiste?
-
-Een **assert** is een controle in je test: “dit verwacht ik”.
-
-### Meest gebruikte asserts
-- `assertTrue(...)` → verwacht `true`
-- `assertFalse(...)` → verwacht `false`
-- `assertEquals(expected, actual)` → verwacht exacte waarde
-- `assertThrows(...)` → verwacht exception
-- `assertNotNull(...)` → verwacht niet-null
-
-### Keuzehulp
-- Geeft methode een boolean? → `assertTrue` of `assertFalse`
-- Geeft methode een waarde/object? → `assertEquals`
-- Verwacht je fout? → `assertThrows`
-
-In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` logisch.
+Daarna pas JavaScript toevoegen om de test groen te maken.
 
 ---
 
-## 4) Kleine user stories (in volgorde)
+## 3) Kleine user stories
 
-## Story 1 — Formaatvalidatie
-**Als gebruiker** wil ik dat BSN invoer zonder 9 cijfers ongeldig is,  
+## Story 1 - Formaatvalidatie
+
+**Als gebruiker** wil ik dat BSN-invoer zonder 9 cijfers ongeldig is,  
 **zodat** evidente fouten meteen worden afgekeurd.
 
-**Acceptatie**
-- `null` → ongeldig
-- lengte < 9 → ongeldig
-- lengte > 9 → ongeldig
-- niet-numeriek → ongeldig
+Acceptatie:
 
-**Status**: Gereed (100%)
+- `null` is ongeldig
+- lengte kleiner dan 9 is ongeldig
+- lengte groter dan 9 is ongeldig
+- niet-numerieke invoer is ongeldig
 
----
-
-## Story 2 — 11-proef validatie
-**Als gebruiker** wil ik dat een 9-cijferig BSN ook de officiële 11-proef haalt,  
-**zodat** alleen echte geldige BSN’s positief terugkomen.
-
-**Acceptatie**
-- Bekende geldige test-BSN’s → geldig
-- Bekende ongeldige 9-cijferige nummers → ongeldig
-
-**Status**: Gereed (100%)
+Status: Gereed (100%)
 
 ---
 
-## Story 3 — REST endpoint
+## Story 2 - 11-proef validatie
+
+**Als gebruiker** wil ik dat een 9-cijferig BSN ook de officiele 11-proef haalt,  
+**zodat** alleen echte geldige BSN's positief terugkomen.
+
+Acceptatie:
+
+- bekende geldige test-BSN's zijn geldig
+- bekende ongeldige 9-cijferige nummers zijn ongeldig
+
+Status: Gereed (100%)
+
+---
+
+## Story 3 - REST endpoint
+
 **Als client** wil ik een endpoint waar ik een BSN stuur en JSON terugkrijg,  
 **zodat** andere systemen mijn validator kunnen gebruiken.
 
-**Acceptatie**
-- Endpoint accepteert BSN input
-- JSON response bevat minimaal: invoer + valid/invalid
-- Foute input geeft nette, consistente response
+Acceptatie:
 
-**Status**: Gereed (100%)
+- endpoint accepteert BSN-input
+- JSON-response bevat minimaal invoer en valid/invalid
+- foute input geeft een consistente response
 
-Geïmplementeerd:
-- `POST /api/bsn/validate` accepteert JSON `{"bsn": "..."}` via `BsnRequest`
-- Geeft `BsnResponse` terug met `bsn` + `valid`
-- Controller: `BsnValidationController` onder `/api/bsn`
+Status: Gereed (100%)
+
+Geimplementeerd:
+
+- `POST /api/bsn/validate`
+- request: `{"bsn": "..."}`
+- response: `{"bsn": "...", "valid": true/false}`
+- controller: `BsnValidationController`
 
 ---
 
-## Story 4 — HTML pagina
+## Story 4 - HTML pagina
+
 **Als gebruiker** wil ik via een simpel formulier BSN invullen,  
 **zodat** ik zonder Postman direct kan testen.
 
-**Acceptatie**
-- Inputveld + knop
-- Resultaatmelding zichtbaar op pagina (geldig/ongeldig)
+Acceptatie:
 
-**Status**: Niet gestart (0%)
+- inputveld en knop zichtbaar
+- resultaatmelding zichtbaar op pagina
+- pagina is netjes gestyled
+- knop roept de bestaande REST endpoint aan
+- resultaatmelding toont geldig of ongeldig
+
+Status: Deels gereed (70%)
+
+Gereed:
+
+- `src/main/resources/static/index.html`
+- `src/main/resources/static/css/bsn-validator.css`
+- centrale BSN-input UI
+- DigiD/Rijksoverheid-achtige stijl
+- Nederlandse vlag als visueel merk-element
+- `BsnHtmlPageTest`
+
+Nog te implementeren:
+
+- JavaScript-bestand toevoegen, bijvoorbeeld `src/main/resources/static/js/bsn-validator.js`
+- HTML linken aan dat JavaScript-bestand
+- submit/click handler toevoegen
+- `fetch("api/bsn/validate", ...)` of `fetch("/api/bsn/validate", ...)` uitvoeren
+- `resultMessage` vullen met `Geldig BSN` of `Ongeldig BSN`
+- eventueel styling toevoegen voor geldige/ongeldige melding
 
 ---
 
-## Story 5 — Integratie/API tests
+## Story 5 - Integratie/API tests
+
 **Als developer** wil ik endpoint tests,  
-**zodat** ik zeker weet dat controller + validator samen goed werken.
+**zodat** ik zeker weet dat controller en validator samen goed werken.
 
-**Acceptatie**
-- Test op geldige BSN response
-- Test op ongeldige BSN response
+Acceptatie:
 
-**Status**: Gereed (100%)
+- test op geldige BSN response
+- test op ongeldige BSN response
+- test op null of korte invoer
 
-Geïmplementeerd in `BsnControllerTest`:
-- `testValidBsnEndpoint` → geldig BSN `111111110` → `valid: true`
-- `testInvalidBsnEndpoint` → ongeldig BSN `123456782` → `valid: false`
-- `testNullBsnEndpoint` → null BSN → `valid: false`
-- `testShortBsnEndpoint` → te kort BSN → `valid: false`
+Status: Gereed (100%)
+
+Geimplementeerd in `BsnControllerTest`:
+
+- `testValidBsnEndpoint`
+- `testInvalidBsnEndpoint`
+- `testNullBsnEndpoint`
+- `testShortBsnEndpoint`
 
 ---
 
-## Story 6 — Sonar + refactor
+## Story 6 - Sonar + refactor
+
 **Als teamlid** wil ik Sonar-issues oplossen,  
 **zodat** code maintainable en schoon is.
 
-**Acceptatie**
-- Belangrijke issues opgelost
-- Geen overbodige complexiteit
-- Testnamen en methoden duidelijk
+Acceptatie:
 
-**Status**: Niet gestart (0%)
+- belangrijke issues opgelost
+- geen overbodige complexiteit
+- testnamen en methoden duidelijk
+- unit tests starten geen Spring-context als dat niet nodig is
 
----
-
-## 5) Eerstvolgende concrete acties (nu doen)
-
-Stories 1, 2, 3, 5 zijn afgerond. Resterend:
-
-1. **Story 4** — HTML pagina maken met inputveld + knop; resultaat tonen via fetch naar `/api/bsn/validate`.
-2. **Story 6** — Sonar draaien, issues oplossen (code smells, coverage, duplicatie).
-3. Controleer of `BsnValidatorTest` nog `@SpringBootTest` gebruikt — zo ja, verwijder voor pure unit test.
+Status: Niet gestart (0%)
 
 ---
 
-## 6) Commit-strategie (atomaire commits)
+## 4) Eerstvolgende concrete actie
 
-Voorbeeldvolgorde:
+De volgende implementatiestap is Story 4 afmaken:
 
-1. `test: add failing tests for BSN format and checksum rules`
-2. `feat: implement BSN format validation and 11-proof algorithm`
-3. `refactor: simplify validator and improve test naming`
-4. `feat: add REST endpoint for BSN validation`
-5. `test: add controller/integration tests for validation endpoint`
-6. `feat: add simple HTML form for BSN validation`
-7. `chore: address Sonar findings and cleanup`
+1. RED: voeg een test toe die controleert dat `index.html` een script linkt, bijvoorbeeld `js/bsn-validator.js`.
+2. GREEN: maak `src/main/resources/static/js/bsn-validator.js`.
+3. GREEN: voeg JavaScript toe dat de input naar `/api/bsn/validate` stuurt.
+4. GREEN: toon het resultaat in `#resultMessage`.
+5. REFACTOR: verplaats eventuele styling voor valid/invalid status naar `bsn-validator.css`.
 
----
+Daarna pas Story 6 oppakken:
 
-## 7) Definitie van “ik ben goed op weg”
-
-Ik ben goed op weg als:
-- Tests eerst komen en eerst falen
-- Validator niet alleen lengte checkt maar ook 11-proef
-- Endpoint + UI werken op basis van diezelfde validator
-- Commits klein en logisch zijn
-- Sonar feedback verwerkt is
+- `@SpringBootTest` uit pure unit tests halen waar mogelijk.
+- Testnamen verduidelijken.
+- Sonar draaien en issues oplossen.
 
 ---
 
-## 8) Korte zelfcheck vóór commit
+## 5) Commit-strategie
 
-- [ ] Testnaam beschrijft gedrag (niet alleen technisch)
-- [ ] Test kan falen om de juiste reden
-- [ ] Geen “toevallige” groene test met fout testdata
-- [ ] Productiecode is minimaal genoeg om test te laten slagen
-- [ ] Geen onnodige framework-opstart in unit tests
+Aanbevolen volgende commits:
+
+1. `test: add html page test for bsn validator ui`
+2. `feat: add styled bsn validator html page`
+3. `refactor: move bsn validator styling to css file`
+4. `test: require html page to load validator script`
+5. `feat: connect bsn validator page to api endpoint`
+6. `refactor: clean up tests and sonar findings`
+
+---
+
+## 6) Zelfcheck voor commit
+
+- [ ] Nieuwe test faalt eerst om de juiste reden.
+- [ ] Productiecode is minimaal genoeg om de test groen te maken.
+- [ ] HTML, CSS en JavaScript staan gescheiden.
+- [ ] De pagina gebruikt de bestaande endpoint, geen dubbele validatielogica in JavaScript.
+- [ ] Alle tests draaien groen met `.\mvnw.cmd test`.

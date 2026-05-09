@@ -41,9 +41,41 @@ Een gedateerde screenshot van het overzicht van de volgende kwaliteitspoorten(ht
 
 Uw beste testklasse codefragmenten met een reden waarom de eenheidstests "goede" tests zijn. Geef een link naar de testklasse en de klasse die wordt getest in Git.
 
+Huidige TDD-status:
+
+- `BsnValidatorTest` test de pure BSN-validatieregels.
+- `BsnControllerTest` test de REST endpoint `POST /api/bsn/validate`.
+- `BsnHtmlPageTest` test dat de HTML-pagina beschikbaar is en de verwachte UI-elementen bevat.
+- De HTML UI is statisch gemaakt en de CSS is gescheiden in `src/main/resources/static/css/bsn-validator.css`.
+
+Voorbeeld goede test:
+
 ```java
-Plaats hier je code snippets.
+@Test
+void htmlPageShowsBsnFormAndResultArea() throws Exception {
+    mockMvc.perform(get("/index.html"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("<form")))
+            .andExpect(content().string(containsString("href=\"css/bsn-validator.css\"")))
+            .andExpect(content().string(containsString("id=\"bsnInput\"")))
+            .andExpect(content().string(containsString("id=\"validateButton\"")))
+            .andExpect(content().string(containsString("id=\"resultMessage\"")));
+}
 ```
+
+Waarom dit een goede test is:
+
+- De test controleert zichtbaar gebruikersgedrag: de pagina moet bestaan.
+- De test controleert de belangrijkste UI-elementen uit de user story.
+- De test controleert dat styling via een apart CSS-bestand wordt geladen.
+- De test bevat nog geen JavaScript-validatielogica, omdat die story nog niet volledig is geimplementeerd.
+
+Volgende implementatie:
+
+1. Voeg eerst een falende test toe die controleert dat de HTML een JavaScript-bestand linkt.
+2. Maak daarna `src/main/resources/static/js/bsn-validator.js`.
+3. Laat JavaScript de bestaande endpoint `/api/bsn/validate` aanroepen.
+4. Toon `Geldig BSN` of `Ongeldig BSN` in `#resultMessage`.
 
 [link-to-your-class-under-test](/somerepo/path-to-file)
 

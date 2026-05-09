@@ -23,9 +23,9 @@ class BsnHtmlPageTest {
         mockMvc.perform(get("/index.html"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("<form")))
+                .andExpect(content().string(containsString("href=\"css/bsn-validator.css\"")))
                 .andExpect(content().string(containsString("id=\"bsnInput\"")))
                 .andExpect(content().string(containsString("id=\"validateButton\"")))
-                .andExpect(content().string(containsString("id=\"resultMessage\"")))
-                .andExpect(content().string(containsString("/api/bsn/validate")));
+                .andExpect(content().string(containsString("id=\"resultMessage\"")));
     }
 }
