@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | Story 1 — Formaatvalidatie | Gereed | 100% |
 | Story 2 — 11-proef validatie | Gereed | 100% |
-| Story 3 — REST endpoint | Niet gestart | 0% |
+| Story 3 — REST endpoint | Gereed | 100% |
 | Story 4 — HTML pagina | Niet gestart | 0% |
-| Story 5 — Integratie/API tests | Niet gestart | 0% |
+| Story 5 — Integratie/API tests | Gereed | 100% |
 | Story 6 — Sonar + refactor | Niet gestart | 0% |
 
 ---
@@ -107,7 +107,12 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 - JSON response bevat minimaal: invoer + valid/invalid
 - Foute input geeft nette, consistente response
 
-**Status**: Niet gestart (0%)
+**Status**: Gereed (100%)
+
+Geïmplementeerd:
+- `POST /api/bsn/validate` accepteert JSON `{"bsn": "..."}` via `BsnRequest`
+- Geeft `BsnResponse` terug met `bsn` + `valid`
+- Controller: `BsnValidationController` onder `/api/bsn`
 
 ---
 
@@ -131,7 +136,13 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 - Test op geldige BSN response
 - Test op ongeldige BSN response
 
-**Status**: Niet gestart (0%)
+**Status**: Gereed (100%)
+
+Geïmplementeerd in `BsnControllerTest`:
+- `testValidBsnEndpoint` → geldig BSN `111111110` → `valid: true`
+- `testInvalidBsnEndpoint` → ongeldig BSN `123456782` → `valid: false`
+- `testNullBsnEndpoint` → null BSN → `valid: false`
+- `testShortBsnEndpoint` → te kort BSN → `valid: false`
 
 ---
 
@@ -150,11 +161,11 @@ In jouw geval (`isValidBsn` geeft boolean) zijn `assertTrue` en `assertFalse` lo
 
 ## 5) Eerstvolgende concrete acties (nu doen)
 
-1. Verbeter de bestaande unit tests (juiste geldige/ongeldige BSN voorbeelden).
-2. Maak formaatcheck correct (alleen cijfers + lengte 9).
-3. Voeg 11-proef toe met tests (RED → GREEN).
-4. Verwijder onnodige `@SpringBootTest` uit pure unit test.
-5. Eerste atomaire commit maken (alleen validator + tests).
+Stories 1, 2, 3, 5 zijn afgerond. Resterend:
+
+1. **Story 4** — HTML pagina maken met inputveld + knop; resultaat tonen via fetch naar `/api/bsn/validate`.
+2. **Story 6** — Sonar draaien, issues oplossen (code smells, coverage, duplicatie).
+3. Controleer of `BsnValidatorTest` nog `@SpringBootTest` gebruikt — zo ja, verwijder voor pure unit test.
 
 ---
 
