@@ -1,10 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BSN Validator</title>
+    <link rel="stylesheet" href="css/bsn-validator.css">
 </head>
 <body>
+<header class="topbar">
+    <div class="rijksoverheid" aria-label="Rijksoverheid stijl">
+        <div class="rijksoverheid-mark" aria-hidden="true"></div>
+        <span>Rijksoverheid<br>DigiD</span>
+    </div>
+</header>
 
+<main>
+    <div class="brand">
+        <div class="brand-mark" aria-label="Nederlandse vlag"></div>
+        <div>
+            <h1>BSN Validator</h1>
+            <p class="subtitle">Veilig en overzichtelijk controleren.</p>
+        </div>
+    </div>
+
+    <form id="bsnForm">
+        <label for="bsnInput">Burgerservicenummer</label>
+        <input id="bsnInput" name="bsn" type="text" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="123456789">
+        <button id="validateButton" type="button">Valideren</button>
+    </form>
+
+    <p id="resultMessage" aria-live="polite">Resultaat verschijnt hier.</p>
+</main>
 </body>
 </html>
