@@ -8,7 +8,7 @@
     button.addEventListener("click", async () => {
         const bsn = input.value.trim();
         if (!bsn) {
-            result.textContent = "Please enter a BSN";
+            result.textContent = "Voer BSN in";
             return;
         }
 
