@@ -19,14 +19,20 @@ class BsnHtmlPageTest {
     private MockMvc mockMvc;
 
     @Test
-    void htmlPageShowsBsnFormAndResultArea() throws Exception {
+    void htmlPageLoadsWithPayload() throws Exception {
         mockMvc.perform(get("/index.html"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("<form")))
                 .andExpect(content().string(containsString("src=\"js/bsn-validator.js\"")))
-                .andExpect(content().string(containsString("href=\"css/bsn-validator.css\"")))
+                .andExpect(content().string(containsString("href=\"css/bsn-validator.css\"")));
+    }
+
+    @Test
+    void htmlPageContainsBsnFormValidation() throws Exception {
+        mockMvc.perform(get("/index.html"))
+                .andExpect(content().string(containsString("<form")))
                 .andExpect(content().string(containsString("id=\"bsnInput\"")))
                 .andExpect(content().string(containsString("id=\"validateButton\"")))
                 .andExpect(content().string(containsString("id=\"resultMessage\"")));
     }
+
 }
